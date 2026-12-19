@@ -19,7 +19,7 @@
     <tr>
       <td>
         <a href="https://github.com/RoberthSDev">
-          <img alt="Linguagens mais utilizadas" src="https://github-readme-stats.vercel.app/api/top-langs/?username=RoberthSDev&layout=compact&theme=dark&hide=html,css" />
+          <img alt="Linguagens mais utilizadas" src="https://github-readme-stats.vercel.app/api/top-langs/?username=RoberthSDev&layout=compact&theme=dark&hide=html,css&langs_count=20" />
         </a>
       </td>
       <td valign="middle">
