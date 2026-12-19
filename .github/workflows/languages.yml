@@ -18,7 +18,6 @@ jobs:
       - name: Gerar gráfico agregado
         env:
           STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
-          PUBLIC_TOKEN: ${{ github.token }}
         shell: python
         run: |
           import os, json, re, html, sys
@@ -31,7 +30,7 @@ jobs:
           if not private and os.environ['GITHUB_EVENT_NAME'] != 'push':
               sys.exit('Configure STATS_TOKEN nos secrets do Actions.')
           def get(path):
-              req = Request('https://api.github.com/' + path, headers={'Authorization': 'Bearer ' + (private or os.environ['PUBLIC_TOKEN'])})
+              req = Request('https://api.github.com/' + path, headers={'Authorization': 'Bearer ' + private} if private else {})
               try:
                   with urlopen(req, timeout=25) as response:
                       return json.load(response)
