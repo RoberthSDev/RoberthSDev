@@ -31,11 +31,23 @@ jobs:
               sys.exit('Configure STATS_TOKEN nos secrets do Actions.')
           def get(path):
               req = Request('https://api.github.com/' + path, headers={'Authorization': 'Bearer ' + private} if private else {})
+              req.add_header('User-Agent', owner + '-profile-languages')
               try:
                   with urlopen(req, timeout=25) as response:
                       return json.load(response)
               except Exception as error:
-                  sys.exit('Falha na API do GitHub: ' + str(getattr(error, 'code', 'rede')))
+                  code = getattr(error, 'code', 'rede')
+                  stage = 'linguagens' if path.endswith('/languages') else 'lista'
+                  if code == 403:
+                      message = error.read().lower()
+                      if b'disabled' in message or b'blocked' in message or b'locked' in message:
+                          if stage == 'linguagens':
+                              print('::warning::Repositório indisponível ignorado.')
+                              return {}
+                      for reason in (b'rate limit', b'not accessible', b'forbidden', b'abuse', b'permission', b'policy'):
+                          if reason in message:
+                              sys.exit(f'{stage}: 403 - {reason.decode()}')
+                  sys.exit(f'Falha na API do GitHub ({stage}): {code}')
           source = 'user/repos?affiliation=owner' if private else f'users/{owner}/repos?type=owner'
           counts = Counter()
           has_private = False
@@ -43,7 +55,7 @@ jobs:
           while True:
               repos = get(f'{source}&per_page=100&page={page}')
               for repo in repos:
-                  if repo['fork'] or repo['owner']['login'].lower() != owner.lower():
+                  if repo.get('disabled') or repo['fork'] or repo['owner']['login'].lower() != owner.lower():
                       continue
                   has_private |= repo['private']
                   counts.update(get('repos/' + repo['full_name'] + '/languages'))
