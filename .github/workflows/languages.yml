@@ -1,0 +1,92 @@
+name: Linguagens do perfil
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/languages.yml']
+permissions:
+  contents: write
+jobs:
+  languages:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Gerar gráfico agregado
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          PUBLIC_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import os, json, re, html, sys
+          from pathlib import Path
+          from collections import Counter
+          from urllib.request import Request, urlopen
+          from xml.etree import ElementTree
+          owner = os.environ['GITHUB_REPOSITORY_OWNER']
+          private = os.environ.get('STATS_TOKEN')
+          if not private and os.environ['GITHUB_EVENT_NAME'] != 'push':
+              sys.exit('Configure STATS_TOKEN nos secrets do Actions.')
+          def get(path):
+              req = Request('https://api.github.com/' + path, headers={'Authorization': 'Bearer ' + (private or os.environ['PUBLIC_TOKEN'])})
+              try:
+                  with urlopen(req, timeout=25) as response:
+                      return json.load(response)
+              except Exception as error:
+                  sys.exit('Falha na API do GitHub: ' + str(getattr(error, 'code', 'rede')))
+          source = 'user/repos?affiliation=owner' if private else f'users/{owner}/repos?type=owner'
+          counts = Counter()
+          has_private = False
+          page = 1
+          while True:
+              repos = get(f'{source}&per_page=100&page={page}')
+              for repo in repos:
+                  if repo['fork'] or repo['owner']['login'].lower() != owner.lower():
+                      continue
+                  has_private |= repo['private']
+                  counts.update(get('repos/' + repo['full_name'] + '/languages'))
+              if len(repos) < 100:
+                  break
+              page += 1
+          if private and not has_private:
+              sys.exit('O token não encontrou repositórios privados. Confira o acesso.')
+          if not private:
+              print('Teste apenas com dados públicos.')
+          for lang in ('HTML', 'CSS'):
+              counts.pop(lang, None)
+          data = counts.most_common(20)
+          total = sum(v for _, v in data)
+          assert total > 0
+          h = 84 + 25 * ((len(data)+1)//2)
+          svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="380" height="{h}" font-family="Arial,sans-serif" fill="#eee">', f'<rect x="1" y="1" width="378" height="{h-2}" rx="7" fill="#151515" stroke="#888"/>', '<text x="20" y="32" font-size="18" font-weight="bold">Linguagens mais utilizadas</text>']
+          colors = {'C++':'#f34b7d','Python':'#3572a5','Java':'#b07219','C#':'#39a84b','JavaScript':'#f1e05a','TypeScript':'#3178c6'}
+          x = 20
+          for i, (name, n) in enumerate(data):
+              color = colors.get(name, f'hsl({i*137%360},65%,65%)')
+              width = 340*n/total
+              u, y = 25+175*(i%2), 82+25*(i//2)
+              label = html.escape(f'{name} {n/total:.2%}')
+              svg.append(f'<rect x="{x:.3f}" y="49" width="{width:.3f}" height="9" fill="{color}"/><circle cx="{u}" cy="{y-4}" r="5" fill="{color}"/><text x="{u+11}" y="{y}" font-size="12">{label}</text>')
+              x += width
+          result = '\n'.join(svg + ['</svg>'])
+          ElementTree.fromstring(result)
+          if not private and Path('languages.svg').exists():
+              sys.exit(0)
+          readme = Path('README.md')
+          original = readme.read_text()
+          updated = re.sub(r'https://github-readme-stats\.vercel\.app/api/top-langs/[^"\s]+', './languages.svg', original, count=1)
+          assert './languages.svg' in updated
+          Path('languages.svg').write_text(result)
+          if updated != original:
+              readme.write_text(updated)
+      - name: Atualizar perfil
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md languages.svg
+          git diff --cached --quiet && exit 0
+          git commit -m 'Atualiza gráfico de linguagens'
+          git push
