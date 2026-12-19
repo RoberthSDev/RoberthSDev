@@ -21,7 +21,7 @@
         <a href="https://github.com/RoberthSDev">
           <img
             alt="Linguagens mais utilizadas"
-            src="https://github-readme-stats.vercel.app/api/top-langs/?username=RoberthSDev&layout=compact&theme=dark&langs_count=20&locale=pt-br&card_width=350"
+            src="./languages.svg"
           />
         </a>
       </td>
