@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="209" font-family="Arial,sans-serif" fill="#eee">
-<rect x="1" y="1" width="378" height="207" rx="7" fill="#151515" stroke="#888"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="234" font-family="Arial,sans-serif" fill="#eee">
+<rect x="1" y="1" width="378" height="232" rx="7" fill="#151515" stroke="#888"/>
 <text x="20" y="32" font-size="18" font-weight="bold">Linguagens mais utilizadas</text>
-<rect x="20.000" y="49" width="153.064" height="9" fill="#f1e05a"/><circle cx="25" cy="78" r="5" fill="#f1e05a"/><text x="36" y="82" font-size="12">JavaScript 45.02%</text>
-<rect x="173.064" y="49" width="79.746" height="9" fill="#3572a5"/><circle cx="200" cy="78" r="5" fill="#3572a5"/><text x="211" y="82" font-size="12">Python 23.45%</text>
-<rect x="252.811" y="49" width="42.669" height="9" fill="#f34b7d"/><circle cx="25" cy="103" r="5" fill="#f34b7d"/><text x="36" y="107" font-size="12">C++ 12.55%</text>
-<rect x="295.480" y="49" width="41.001" height="9" fill="#39a84b"/><circle cx="200" cy="103" r="5" fill="#39a84b"/><text x="211" y="107" font-size="12">C# 12.06%</text>
-<rect x="336.481" y="49" width="12.009" height="9" fill="#b07219"/><circle cx="25" cy="128" r="5" fill="#b07219"/><text x="36" y="132" font-size="12">Java 3.53%</text>
-<rect x="348.491" y="49" width="6.712" height="9" fill="#3178c6"/><circle cx="200" cy="128" r="5" fill="#3178c6"/><text x="211" y="132" font-size="12">TypeScript 1.97%</text>
-<rect x="355.203" y="49" width="3.439" height="9" fill="hsl(102,65%,65%)"/><circle cx="25" cy="153" r="5" fill="hsl(102,65%,65%)"/><text x="36" y="157" font-size="12">PowerShell 1.01%</text>
-<rect x="358.642" y="49" width="1.323" height="9" fill="hsl(239,65%,65%)"/><circle cx="200" cy="153" r="5" fill="hsl(239,65%,65%)"/><text x="211" y="157" font-size="12">Batchfile 0.39%</text>
-<rect x="359.965" y="49" width="0.022" height="9" fill="hsl(16,65%,65%)"/><circle cx="25" cy="178" r="5" fill="hsl(16,65%,65%)"/><text x="36" y="182" font-size="12">C 0.01%</text>
-<rect x="359.987" y="49" width="0.013" height="9" fill="hsl(153,65%,65%)"/><circle cx="200" cy="178" r="5" fill="hsl(153,65%,65%)"/><text x="211" y="182" font-size="12">Procfile 0.00%</text>
+<rect x="20.000" y="49" width="134.051" height="9" fill="#f1e05a"/><circle cx="25" cy="78" r="5" fill="#f1e05a"/><text x="36" y="82" font-size="12">JavaScript 39.43%</text>
+<rect x="154.051" y="49" width="69.840" height="9" fill="#3572a5"/><circle cx="200" cy="78" r="5" fill="#3572a5"/><text x="211" y="82" font-size="12">Python 20.54%</text>
+<rect x="223.891" y="49" width="40.909" height="9" fill="hsl(274,65%,65%)"/><circle cx="25" cy="103" r="5" fill="hsl(274,65%,65%)"/><text x="36" y="107" font-size="12">Makefile 12.03%</text>
+<rect x="264.800" y="49" width="37.369" height="9" fill="#f34b7d"/><circle cx="200" cy="103" r="5" fill="#f34b7d"/><text x="211" y="107" font-size="12">C++ 10.99%</text>
+<rect x="302.169" y="49" width="35.908" height="9" fill="#39a84b"/><circle cx="25" cy="128" r="5" fill="#39a84b"/><text x="36" y="132" font-size="12">C# 10.56%</text>
+<rect x="338.078" y="49" width="10.518" height="9" fill="#b07219"/><circle cx="200" cy="128" r="5" fill="#b07219"/><text x="211" y="132" font-size="12">Java 3.09%</text>
+<rect x="348.595" y="49" width="5.879" height="9" fill="#3178c6"/><circle cx="25" cy="153" r="5" fill="#3178c6"/><text x="36" y="157" font-size="12">TypeScript 1.73%</text>
+<rect x="354.474" y="49" width="3.012" height="9" fill="hsl(239,65%,65%)"/><circle cx="200" cy="153" r="5" fill="hsl(239,65%,65%)"/><text x="211" y="157" font-size="12">PowerShell 0.89%</text>
+<rect x="357.485" y="49" width="1.325" height="9" fill="hsl(16,65%,65%)"/><circle cx="25" cy="178" r="5" fill="hsl(16,65%,65%)"/><text x="36" y="182" font-size="12">Rust 0.39%</text>
+<rect x="358.810" y="49" width="1.159" height="9" fill="hsl(153,65%,65%)"/><circle cx="200" cy="178" r="5" fill="hsl(153,65%,65%)"/><text x="211" y="182" font-size="12">Batchfile 0.34%</text>
+<rect x="359.969" y="49" width="0.020" height="9" fill="hsl(290,65%,65%)"/><circle cx="25" cy="203" r="5" fill="hsl(290,65%,65%)"/><text x="36" y="207" font-size="12">C 0.01%</text>
+<rect x="359.989" y="49" width="0.011" height="9" fill="hsl(67,65%,65%)"/><circle cx="200" cy="203" r="5" fill="hsl(67,65%,65%)"/><text x="211" y="207" font-size="12">Procfile 0.00%</text>
 </svg>
