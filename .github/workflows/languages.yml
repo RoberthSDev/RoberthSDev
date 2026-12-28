@@ -66,7 +66,7 @@ jobs:
               sys.exit('O token não encontrou repositórios privados. Confira o acesso.')
           if not private:
               print('Teste apenas com dados públicos.')
-          for lang in ('HTML', 'CSS'):
+          for lang in ('HTML', 'CSS', 'PowerShell', 'Batchfile', 'Procfile'):
               counts.pop(lang, None)
           data = counts.most_common(20)
           total = sum(v for _, v in data)
