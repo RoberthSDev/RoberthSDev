@@ -21,7 +21,7 @@
         <a href="https://github.com/RoberthSDev">
           <img
             alt="Linguagens mais utilizadas"
-            src="./languages.svg"
+            src="./profile-languages.svg"
           />
         </a>
       </td>

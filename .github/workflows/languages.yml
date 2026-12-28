@@ -84,20 +84,20 @@ jobs:
               x += width
           result = '\n'.join(svg + ['</svg>'])
           ElementTree.fromstring(result)
-          if not private and Path('languages.svg').exists():
+          if not private and Path('profile-languages.svg').exists():
               sys.exit(0)
           readme = Path('README.md')
           original = readme.read_text()
-          updated = re.sub(r'https://github-readme-stats\.vercel\.app/api/top-langs/[^"\s]+', './languages.svg', original, count=1)
-          assert './languages.svg' in updated
-          Path('languages.svg').write_text(result)
+          updated = re.sub(r'https://github-readme-stats\.vercel\.app/api/top-langs/[^"\s]+', './profile-languages.svg', original, count=1)
+          assert './profile-languages.svg' in updated
+          Path('profile-languages.svg').write_text(result)
           if updated != original:
               readme.write_text(updated)
       - name: Atualizar perfil
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md languages.svg
+          git add README.md profile-languages.svg
           git diff --cached --quiet && exit 0
           git commit -m 'Atualiza gráfico de linguagens'
           git push
